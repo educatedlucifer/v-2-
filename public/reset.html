@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reset Admin</title>
+<style>
+  body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; background: #0f172a; color: #fff; margin: 0; padding: 20px; text-align: center; }
+  button { background: #3b82f6; color: white; border: none; padding: 16px 32px; font-size: 18px; border-radius: 10px; cursor: pointer; margin-top: 20px; width: 100%; max-width: 320px; }
+  button:active { background: #2563eb; }
+  #msg { margin-top: 24px; padding: 16px; border-radius: 10px; font-size: 16px; max-width: 340px; word-break: break-word; }
+  .success { background: #14532d; color: #86efac; }
+  .error { background: #7f1d1d; color: #fca5a5; }
+</style>
+</head>
+<body>
+  <h2>🔐 Reset Superadmin</h2>
+  <p>Yeh button dabao — <strong>rawal / bhati007</strong> password set ho jayega</p>
+  <button onclick="resetAdmin()">Reset Admin Password</button>
+  <div id="msg"></div>
+
+<script>
+async function resetAdmin() {
+  const btn = document.querySelector('button');
+  const msg = document.getElementById('msg');
+  btn.disabled = true;
+  btn.textContent = 'Please wait...';
+  msg.className = '';
+  msg.textContent = '';
+  try {
+    const res = await fetch('/api/auth/reset-admin', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+    const data = await res.json();
+    if (res.ok) {
+      msg.className = 'success';
+      msg.textContent = '✅ ' + data.message;
+      btn.textContent = 'Done!';
+    } else {
+      msg.className = 'error';
+      msg.textContent = '❌ ' + (data.error || 'Something went wrong');
+      btn.disabled = false;
+      btn.textContent = 'Try Again';
+    }
+  } catch(e) {
+    msg.className = 'error';
+    msg.textContent = '❌ Network error: ' + e.message;
+    btn.disabled = false;
+    btn.textContent = 'Try Again';
+  }
+}
+</script>
+</body>
+</html>

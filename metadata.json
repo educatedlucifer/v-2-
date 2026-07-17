@@ -1,0 +1,6 @@
+{
+  "name": "Liquor Shop Management",
+  "description": "SaaS-based Liquor Shop Management Application for digital parcha and sales tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
